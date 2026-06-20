@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Profile</title>
+    <style>
+        body { margin: 0; font-family: sans-serif; background: linear-gradient(135deg, #007bff, #ff8c00); min-height: 100vh; display: flex; justify-content: center; align-items: center; transition: 0.4s; }
+        .navbar { position: fixed; top: 20px; width: 90%; display: flex; justify-content: space-between; }
+        .nav-btn { background: rgba(255, 255, 255, 0.2); color: white; padding: 12px 25px; border-radius: 50px; text-decoration: none; border: 1px solid white; cursor: pointer; font-weight: 600; transition: 0.3s; }
+        .nav-btn:hover { background: rgba(255, 255, 255, 0.4); transform: scale(1.1); }
+        .container { background: white; padding: 40px; border-radius: 25px; width: 100%; max-width: 400px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        input { width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px; border: 1px solid #ccc; box-sizing: border-box; }
+        button[type="submit"] { width: 100%; padding: 12px; background: #ff8c00; color: white; border: none; border-radius: 8px; cursor: pointer; }
+        
+        /* Dark Mode Classes */
+        body.dark-mode { background: #1a1a1a; }
+        body.dark-mode .container { background: #333; color: white; }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="nav-btn">🏠 Home</a>
+        <button id="themeToggle" class="nav-btn">🌓 Switch Theme</button>
+    </header>
+
+    <div class="container">
+        <h2>Create Profile</h2>
+        <form id="profileForm">
+            <input type="text" id="name" placeholder="Full Name" required>
+            <input type="text" id="bio" placeholder="Bio" required>
+            <button type="submit">Save Profile</button>
+        </form>
+    </div>
+
+    <script type="module">
+        // Import Firebase
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        // 1. CONFIG (PASTE YOURS)
+        const firebaseConfig = { /* YOURS HERE */ };
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // 2. THEME TOGGLE (Fixed)
+        document.getElementById('themeToggle').onclick = function() {
+            document.body.classList.toggle('dark-mode');
+        };
+
+        // 3. FORM SUBMIT (Fixed)
+        document.getElementById("profileForm").onsubmit = async function(e) {
+            e.preventDefault();
+            try {
+                await addDoc(collection(db, "users"), {
+                    name: document.getElementById("name").value,
+                    bio: document.getElementById("bio").value
+                });
+                alert("Saved!");
+            } catch (err) { alert("Error: " + err.message); }
+        };
+    </script>
+</body>
+</html>

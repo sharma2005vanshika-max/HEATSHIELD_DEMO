@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>HeatShield SOS Center</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+rel="stylesheet">
+
+<style>
+
+body{
+background:#f4f6f9;
+font-family:Arial,sans-serif;
+}
+
+.navbar{
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.card{
+border:none;
+border-radius:20px;
+box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+.sos-btn{
+
+width:200px;
+height:200px;
+
+border-radius:50%;
+
+font-size:40px;
+
+font-weight:bold;
+
+background:red;
+
+color:white;
+
+border:none;
+
+margin:auto;
+
+display:block;
+
+animation:pulse 1.5s infinite;
+
+}
+
+@keyframes pulse{
+
+0%{
+transform:scale(1);
+}
+
+50%{
+transform:scale(1.1);
+}
+
+100%{
+transform:scale(1);
+}
+
+}
+
+.contact-card{
+
+padding:15px;
+margin-top:10px;
+
+background:#fff3cd;
+
+border-radius:15px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg bg-white">
+
+<div class="container">
+
+<a class="navbar-brand fw-bold text-danger">
+🔥 HeatShield
+</a>
+
+<div>
+
+<a href="index.html"
+class="btn btn-outline-danger">
+
+Home
+
+</a>
+
+</div>
+
+</div>
+
+</nav>
+
+<div class="container mt-4">
+
+<div class="row">
+
+<div class="col-lg-12">
+
+<div class="card p-4 text-center">
+
+<h2>
+
+Emergency SOS Center
+
+</h2>
+
+<p>
+
+Immediate assistance during heatwaves
+
+</p>
+
+<button
+class="sos-btn"
+onclick="activateSOS()">
+
+SOS
+
+</button>
+
+<div
+id="sosMessage"
+class="mt-4">
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="row mt-4">
+
+<div class="col-lg-6">
+
+<div class="card p-4">
+
+<h3>
+
+Emergency Helplines
+
+</h3>
+
+<div class="contact-card">
+
+🚑 Ambulance : 108
+
+</div>
+
+<div class="contact-card">
+
+🚓 Police : 112
+
+</div>
+
+<div class="contact-card">
+
+🔥 Disaster Response : 1078
+
+</div>
+
+<div class="contact-card">
+
+☎ National Emergency : 112
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-6">
+
+<div class="card p-4">
+
+<h3>
+
+Save Emergency Contact
+
+</h3>
+
+<input
+type="text"
+id="contact"
+class="form-control"
+placeholder="Enter Phone Number">
+
+<button
+class="btn btn-danger mt-3"
+onclick="saveContact()">
+
+Save Contact
+
+</button>
+
+<p
+class="mt-3"
+id="savedContact">
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="row mt-4">
+
+<div class="col-lg-6">
+
+<div class="card p-4">
+
+<h3>
+
+Heat Stroke First Aid
+
+</h3>
+
+<ul>
+
+<li>
+Move to shade immediately
+</li>
+
+<li>
+Drink cool water
+</li>
+
+<li>
+Apply wet cloth on neck
+</li>
+
+<li>
+Remove excess clothing
+</li>
+
+<li>
+Seek medical help if symptoms persist
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="col-lg-6">
+
+<div class="card p-4">
+
+<h3>
+
+Safety Checklist
+
+</h3>
+
+<ul>
+
+<li>
+☑ Carry Water Bottle
+</li>
+
+<li>
+☑ Wear Light Clothing
+</li>
+
+<li>
+☑ Avoid 12 PM - 4 PM Travel
+</li>
+
+<li>
+☑ Keep ORS Available
+</li>
+
+<li>
+☑ Stay Indoors During Alerts
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function activateSOS(){
+
+let contact =
+localStorage.getItem(
+"emergencyContact"
+);
+
+if(contact){
+
+document
+.getElementById("sosMessage")
+.innerHTML =
+
+"🚨 Emergency Alert Sent To: "
++ contact;
+
+}
+else{
+
+document
+.getElementById("sosMessage")
+.innerHTML =
+
+"⚠ No Emergency Contact Saved";
+
+}
+
+}
+
+function saveContact(){
+
+let contact =
+document
+.getElementById("contact")
+.value;
+
+localStorage.setItem(
+"emergencyContact",
+contact
+);
+
+document
+.getElementById("savedContact")
+.innerHTML =
+
+"Saved Contact: "
++ contact;
+
+}
+
+window.onload=function(){
+
+let contact=
+localStorage.getItem(
+"emergencyContact"
+);
+
+if(contact){
+
+document
+.getElementById("savedContact")
+.innerHTML=
+
+"Saved Contact: "
++ contact;
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>

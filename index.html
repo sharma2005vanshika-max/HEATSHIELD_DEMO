@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ThermoGuard - AI Powered Heatwave Safety Platform</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Segoe UI',sans-serif;
+background:#f8f9fa;
+transition:0.4s;
+}
+
+/* Loader */
+
+#loader{
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:white;
+
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+
+z-index:9999;
+
+}
+
+.loader-logo{
+
+font-size:60px;
+
+animation:pulse 1.2s infinite;
+
+}
+
+@keyframes pulse{
+
+0%{
+transform:scale(1);
+}
+
+50%{
+transform:scale(1.15);
+}
+
+100%{
+transform:scale(1);
+}
+
+}
+
+/* Dark Mode */
+
+.dark-mode{
+
+background:#121212;
+color:white;
+
+}
+
+.dark-mode .card,
+.dark-mode .stats,
+.dark-mode .weather-card{
+
+background:#1f1f1f;
+color:white;
+
+}
+
+.dark-mode .navbar{
+
+background:#1f1f1f !important;
+
+}
+
+.dark-mode .footer{
+
+background:#000;
+
+}
+
+/* Navbar */
+
+.navbar{
+
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+
+}
+
+.navbar-brand{
+
+font-size:1.5rem;
+font-weight:bold;
+
+}
+
+/* Hero */
+
+.hero{
+
+height:90vh;
+
+background:
+linear-gradient(
+135deg,
+#ff6b35,
+#ff3d00
+);
+
+color:white;
+
+display:flex;
+align-items:center;
+
+}
+
+.hero img{
+
+max-width:100%;
+
+}
+
+.hero h1{
+
+font-weight:700;
+
+}
+
+/* Cards */
+
+.feature-card{
+
+transition:0.3s;
+
+border:none;
+
+border-radius:20px;
+
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+
+}
+
+.feature-card:hover{
+
+transform:translateY(-10px);
+
+}
+
+.stats{
+
+background:white;
+
+padding:25px;
+
+border-radius:20px;
+
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+
+}
+
+.weather-card{
+
+background:white;
+
+padding:25px;
+
+border-radius:20px;
+
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+
+}
+
+/* CTA */
+
+.cta{
+
+background:
+linear-gradient(
+135deg,
+#ff6b35,
+#ff3d00
+);
+
+color:white;
+
+border-radius:25px;
+
+padding:60px;
+
+}
+
+/* Footer */
+
+.footer{
+
+background:#212529;
+
+color:white;
+
+padding:40px;
+
+margin-top:50px;
+
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+.hero{
+
+height:auto;
+padding:80px 20px;
+
+text-align:center;
+
+}
+
+.hero img{
+
+margin-top:30px;
+width:250px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Loader -->
+
+<div id="loader">
+
+<div class="loader-logo">
+🔥
+</div>
+
+<h3>
+ThermoGuard
+</h3>
+
+<p>
+Loading Safety Intelligence...
+</p>
+
+</div>
+
+<!-- Navbar -->
+
+<nav class="navbar navbar-expand-lg navbar-light bg-white">
+
+<div class="container">
+
+<a class="navbar-brand text-danger">
+
+🔥 ThermoGuard
+
+</a>
+
+<button
+class="navbar-toggler"
+data-bs-toggle="collapse"
+data-bs-target="#menu">
+
+<span class="navbar-toggler-icon"></span>
+
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item">
+<a class="nav-link" href="dashboard.html">
+Dashboard
+</a>
+</li>
+
+
+<li class="nav-item">
+<a class="nav-link" href="self_assessment.html">
+Heat Risk
+</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="map.html">
+Heat Map
+</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="route.html">
+Safe Route
+</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="sos.html">
+SOS
+</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="NewsAlerts.html">
+News & Alerts</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="login.html">
+Login
+</a>
+</li>
+
+<li class="nav-item ms-2">
+
+<button
+class="btn btn-dark"
+onclick="toggleDarkMode()">
+
+🌙
+
+</button>
+
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</nav>
+
+<!-- Heat Alert Banner -->
+
+<div
+id="heatAlert"
+class="alert alert-info text-center m-0">
+
+Checking Weather Conditions...
+
+</div>
+
+<!-- Hero Section -->
+
+<section class="hero">
+
+<div class="container">
+
+<div class="row align-items-center">
+
+<div class="col-lg-6">
+
+<h1 class="display-3">
+
+AI-Powered Heatwave
+Safety Platform
+
+</h1>
+
+<p class="lead mt-4">
+
+Monitor heatwave risks,
+explore danger zones,
+find safer travel routes,
+and stay protected during extreme weather.
+
+</p>
+
+<a
+href="self_assessment.html"
+class="btn btn-light btn-lg mt-3">
+
+Calculate Risk
+
+</a>
+
+<a
+href="dashboard.html"
+class="btn btn-outline-light btn-lg mt-3 ms-2">
+
+Explore Features
+
+</a>
+
+</div>
+
+<div class="col-lg-6 text-center">
+
+<img
+src="https://cdn-icons-png.flaticon.com/512/869/869869.png"
+width="350">
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<!-- Statistics Section -->
+
+<section class="container py-5">
+
+<div class="row text-center g-4">
+
+<div class="col-md-3">
+
+<div class="stats">
+
+<h2 class="text-danger">
+120+
+</h2>
+
+<p>
+Heat Alerts Issued
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="stats">
+
+<h2 class="text-warning">
+40+
+</h2>
+
+<p>
+Danger Zones Tracked
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="stats">
+
+<h2 class="text-success">
+500+
+</h2>
+
+<p>
+Citizens Protected
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="stats">
+
+<h2 class="text-primary">
+95%
+</h2>
+
+<p>
+Prediction Accuracy
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Features Section -->
+
+<section class="container py-5">
+
+<h2 class="text-center mb-5">
+
+Platform Features
+
+</h2>
+
+<div class="row g-4">
+
+<div class="col-md-3">
+
+<div class="card feature-card p-4 text-center">
+
+<h2>
+🌡
+</h2>
+
+<h5>
+Heat Risk Analysis
+</h5>
+
+<p>
+
+Calculate personal heatwave
+risk instantly.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card feature-card p-4 text-center">
+
+<h2>
+🗺
+</h2>
+
+<h5>
+Heat Zone Map
+</h5>
+
+<p>
+
+Identify safe and dangerous
+areas in real time.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card feature-card p-4 text-center">
+
+<h2>
+🚶
+</h2>
+
+<h5>
+Safe Route Planner
+</h5>
+
+<p>
+
+Travel using safer routes
+with lower heat exposure.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card feature-card p-4 text-center">
+
+<h2>
+🚨
+</h2>
+
+<h5>
+Emergency SOS
+</h5>
+
+<p>
+
+Access emergency help
+during heatwaves.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card feature-card p-4 text-center">
+
+<h2>
+📊
+</h2>
+
+<h5>
+Analytics Dashboard
+</h5>
+
+<p>
+
+Monitor safety trends
+and personal statistics.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card feature-card p-4 text-center">
+
+<h2>
+💧
+</h2>
+
+<h5>
+Hydration Tracker
+</h5>
+
+<p>
+
+Track daily water intake
+for better safety.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card feature-card p-4 text-center">
+
+<h2>
+⏰
+</h2>
+
+<h5>
+Travel Timing
+</h5>
+
+<p>
+
+Get recommended departure
+times to avoid heatwaves.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card feature-card p-4 text-center">
+
+<h2>
+📢
+</h2>
+
+<h5>
+Live Alerts
+</h5>
+
+<p>
+
+Receive heatwave warnings
+and safety advisories.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Weather Section -->
+
+<section class="container py-5">
+
+<div class="row g-4">
+
+<div class="col-lg-6">
+
+<div class="weather-card">
+
+<h3>
+
+🌤 Live Weather
+
+</h3>
+
+<hr>
+
+<h2 id="temp">
+
+Loading...
+
+</h2>
+
+<p>
+
+Current Temperature
+
+</p>
+
+<p>
+
+💨 Wind Speed:
+<span id="wind">
+
+Loading...
+
+</span>
+
+</p>
+
+<p>
+
+📍 Location:
+Lucknow
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-6">
+
+<div class="weather-card">
+
+<h3>
+
+🚨 Emergency Services
+
+</h3>
+
+<hr>
+
+<p>
+
+🚑 Ambulance - 108
+
+</p>
+
+<p>
+
+🚓 Police - 112
+
+</p>
+
+<p>
+
+🔥 Disaster Response - 1078
+
+</p>
+
+<p>
+
+☎ National Emergency - 112
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Safety Tips -->
+
+<section class="container py-5">
+
+<h2 class="text-center mb-4">
+
+Heat Safety Tips
+
+</h2>
+
+<div id="tipsCarousel"
+class="carousel slide"
+data-bs-ride="carousel">
+
+<div class="carousel-inner">
+
+<div class="carousel-item active">
+
+<div class="card p-5 text-center">
+
+<h2>
+💧
+</h2>
+
+<h4>
+Stay Hydrated
+</h4>
+
+<p>
+
+Drink water regularly
+throughout the day.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="carousel-item">
+
+<div class="card p-5 text-center">
+
+<h2>
+🧢
+</h2>
+
+<h4>
+Wear Protective Clothing
+</h4>
+
+<p>
+
+Use caps, sunglasses
+and light-colored clothes.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="carousel-item">
+
+<div class="card p-5 text-center">
+
+<h2>
+🏠
+</h2>
+
+<h4>
+Stay Indoors
+</h4>
+
+<p>
+
+Avoid outdoor activity
+between 12 PM and 4 PM.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CTA Section -->
+
+<section class="container py-5">
+
+<div class="cta text-center">
+
+<h2>
+
+Ready To Stay Safe?
+
+</h2>
+
+<p class="mt-3">
+
+Monitor heat risks,
+plan safer routes,
+track weather conditions,
+and protect yourself from heatwaves.
+
+</p>
+
+<a
+href="login.html"
+class="btn btn-light btn-lg mt-3">
+
+Get Started
+
+</a>
+
+</div>
+
+</section>
+
+<!-- Footer -->
+
+<footer class="footer text-center">
+
+<h3>
+
+🔥 HeatShield
+
+</h3>
+
+<p>
+
+Stay Safe. Beat The Heat.
+
+</p>
+
+<p>
+
+AI-Powered Heatwave Monitoring,
+Risk Assessment & Emergency Support Platform
+
+</p>
+
+<p>
+
+© 2026 HeatShield
+
+</p>
+
+</footer>
+<script>
+
+// ==========================
+// DARK MODE
+// ==========================
+
+function toggleDarkMode(){
+
+document.body.classList.toggle(
+"dark-mode"
+);
+
+localStorage.setItem(
+"darkMode",
+document.body.classList.contains(
+"dark-mode"
+)
+);
+
+}
+
+if(
+localStorage.getItem("darkMode")
+==="true"
+){
+
+document.body.classList.add(
+"dark-mode"
+);
+
+}
+
+// ==========================
+// LOADER
+// ==========================
+
+window.addEventListener(
+"load",
+()=>{
+
+setTimeout(()=>{
+
+document.getElementById(
+"loader"
+).style.display="none";
+
+},1000);
+
+}
+);
+
+// ==========================
+// LIVE CLOCK
+// ==========================
+
+function updateClock(){
+
+const now =
+new Date();
+
+const time =
+now.toLocaleTimeString();
+
+const clock =
+document.getElementById(
+"liveClock"
+);
+
+if(clock){
+
+clock.innerHTML = time;
+
+}
+
+}
+
+setInterval(
+updateClock,
+1000
+);
+
+// ==========================
+// WEATHER API
+// OPEN-METEO (FREE)
+// ==========================
+
+fetch(
+"https://api.open-meteo.com/v1/forecast?latitude=26.8467&longitude=80.9462&current=temperature_2m,wind_speed_10m"
+)
+
+.then(response =>
+response.json()
+)
+
+.then(data => {
+
+let temp =
+data.current.temperature_2m;
+
+let wind =
+data.current.wind_speed_10m;
+
+document.getElementById(
+"temp"
+).innerHTML =
+temp + " °C";
+
+document.getElementById(
+"wind"
+).innerHTML =
+wind + " km/h";
+
+// ==========================
+// HEAT ALERT SYSTEM
+// ==========================
+
+let alertBox =
+document.getElementById(
+"heatAlert"
+);
+
+if(temp >= 45){
+
+alertBox.className =
+"alert alert-danger text-center m-0";
+
+alertBox.innerHTML =
+"🔴 Extreme Heatwave Alert! Avoid outdoor travel. Stay indoors and hydrated.";
+
+}
+
+else if(temp >= 38){
+
+alertBox.className =
+"alert alert-warning text-center m-0";
+
+alertBox.innerHTML =
+"🟡 Heat Alert! Limit outdoor activity and drink plenty of water.";
+
+}
+
+else{
+
+alertBox.className =
+"alert alert-success text-center m-0";
+
+alertBox.innerHTML =
+"🟢 Weather conditions are relatively safe.";
+
+}
+
+})
+
+.catch(error => {
+
+document.getElementById(
+"temp"
+).innerHTML =
+"Unavailable";
+
+document.getElementById(
+"wind"
+).innerHTML =
+"Unavailable";
+
+document.getElementById(
+"heatAlert"
+).innerHTML =
+"Unable to fetch weather data.";
+
+console.log(error);
+
+});
+
+// ==========================
+// VISITOR COUNTER
+// ==========================
+
+let visitors =
+localStorage.getItem(
+"visitors"
+);
+
+if(!visitors){
+
+visitors = 1;
+
+}
+else{
+
+visitors =
+parseInt(visitors)+1;
+
+}
+
+localStorage.setItem(
+"visitors",
+visitors
+);
+
+// ==========================
+// WELCOME MESSAGE
+// ==========================
+
+const username =
+localStorage.getItem(
+"username"
+);
+
+if(username){
+
+console.log(
+"Welcome " + username
+);
+
+}
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

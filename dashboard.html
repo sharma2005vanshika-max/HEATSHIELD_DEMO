@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ThermoGuard - Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-dark: #0f172a;
+            --sidebar-bg: #0b1f3b;
+            --accent-orange: #f97316;
+            --bg-light: #f8fafc;
+            --card-radius: 16px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: #334155;
+            min-height: 100vh;
+            display: flex;
+            padding: 16px;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            width: 260px;
+            background: var(--sidebar-bg);
+            color: white;
+            border-radius: 20px;
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: sticky;
+            top: 16px;
+            height: calc(100vh - 32px);
+        }
+
+        .sidebar-brand {
+            font-size: 1.25rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+            margin-bottom: 40px;
+        }
+
+        .sidebar-brand i {
+            background: var(--accent-orange);
+            padding: 8px;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .nav-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .nav-item a {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            color: #94a3b8;
+            text-decoration: none;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .nav-item.active a, .nav-item a:hover {
+            background: var(--accent-orange);
+            color: white;
+        }
+
+        .sidebar-footer-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            line-height: 1.4;
+            color: #cbd5e1;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-footer-card i {
+            color: #fbbf24;
+            font-size: 1.2rem;
+            float: left;
+            margin-right: 10px;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            flex-grow: 1;
+            margin-left: 24px;
+            overflow-y: auto;
+        }
+
+        .header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .greeting h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 4px;
+        }
+
+        .greeting p {
+            color: #64748b;
+            margin: 0;
+            font-weight: 500;
+        }
+
+        .location-badge {
+            background: white;
+            padding: 10px 16px;
+            border-radius: 30px;
+            font-weight: 500;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Warning Banner */
+        .warning-banner {
+            background-color: #fff7ed;
+            border: 1px solid #fed7aa;
+            border-radius: var(--card-radius);
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .warning-text {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .warning-icon {
+            background: #ea580c;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .warning-text h5 {
+            margin: 0 0 4px 0;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #9a3412;
+        }
+
+        .warning-text p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #c2410c;
+        }
+
+        .btn-view-details {
+            background: #ea580c;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Dashboard Grid Cards */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr 1fr;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .dash-card {
+            background: white;
+            border-radius: var(--card-radius);
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            border: 1px solid #f1f5f9;
+        }
+
+        .card-title-sm {
+            font-size: 0.9rem;
+            color: #64748b;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        /* Temp Card */
+        .temp-val {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .temp-val span {
+            font-size: 1.2rem;
+            margin-top: 4px;
+        }
+
+        .temp-subtext {
+            font-size: 0.9rem;
+            color: #475569;
+            margin-top: 8px;
+        }
+
+        .temp-subtext i { color: var(--accent-orange); }
+
+        /* Risk Status Card */
+        .risk-status-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .risk-badge {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #dc2626;
+            margin-bottom: 8px;
+        }
+
+        .risk-desc {
+            font-size: 0.85rem;
+            color: #475569;
+            margin: 0;
+            max-width: 70%;
+        }
+
+        .risk-meter {
+            width: 8px;
+            height: 60px;
+            background: linear-gradient(to top, #3b82f6, #f97316, #ef4444);
+            border-radius: 4px;
+        }
+
+        /* Humidity Card */
+        .hum-val {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+        }
+        .hum-subtext {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin: 0;
+        }
+
+        /* Quick Actions Section */
+        .quick-actions-card {
+            background: white;
+            border-radius: var(--card-radius);
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            border: 1px solid #f1f5f9;
+            margin-bottom: 24px;
+        }
+
+        .quick-actions-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+        }
+
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .action-btn {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 20px 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border-color: #cbd5e1;
+        }
+
+        .action-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+        }
+
+        .action-btn:nth-child(1) .action-icon { background: #ffedd5; color: #ea580c; }
+        .action-btn:nth-child(2) .action-icon { background: #dbeafe; color: #2563eb; }
+        .action-btn:nth-child(3) .action-icon { background: #f0fdf4; color: #16a34a; }
+        .action-btn:nth-child(4) .action-icon { background: #fee2e2; color: #dc2626; }
+
+        .action-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--primary-dark);
+            margin-bottom: 4px;
+        }
+
+        .action-desc {
+            font-size: 0.75rem;
+            color: #64748b;
+            margin: 0;
+        }
+
+        /* Bottom Row: Hydration & News */
+        .bottom-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .bottom-card {
+            background: white;
+            border-radius: var(--card-radius);
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            border: 1px solid #f1f5f9;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .bottom-card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 16px;
+        }
+
+        /* Hydration specific */
+        .hyd-text {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1rem;
+            font-weight: 500;
+            margin-bottom: 16px;
+        }
+
+        .hyd-text i {
+            color: #0284c7;
+            font-size: 1.5rem;
+        }
+
+        .progress {
+            height: 8px;
+            background-color: #f1f5f9;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background-color: #38bdf8;
+        }
+
+        .progress-subtext {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin: 0;
+            font-weight: 500;
+        }
+
+        /* News Preview */
+        .news-wrapper {
+            display: flex;
+            gap: 16px;
+        }
+
+        .news-content {
+            flex-grow: 1;
+        }
+
+        .news-title {
+            font-weight: 600;
+            color: var(--primary-dark);
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .news-desc {
+            font-size: 0.85rem;
+            color: #475569;
+            line-height: 1.4;
+            margin-bottom: 12px;
+        }
+
+        .news-link {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #0284c7;
+            text-decoration: none;
+        }
+
+        .news-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div>
+            <a href="index.html" class="sidebar-brand">
+                <i class="fa-solid fa-temperature-half"></i>
+                ThermoGuard
+            </a>
+            <ul class="nav-menu">
+                <li class="nav-item active">
+                    <a href="index.html"><i class="fa-solid fa-house"></i>Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="self_assessment.html"><i class="fa-solid fa-shield-halved"></i> Risk Assessment</a>
+                </li>
+                <li class="nav-item">
+                    <a href="map.html"><i class="fa-solid fa-map"></i> Heat Map</a>
+                </li>
+                <li class="nav-item">
+                    <a href="route.html"><i class="fa-solid fa-route"></i> Safe Route</a>
+                </li>
+                <li class="nav-item">
+                    <a href="NewsAlerts.html"><i class="fa-solid fa-newspaper"></i> News & Alerts</a>
+                </li>
+                <li class="nav-item">
+                    <a href="sos.html"><i class="fa-solid fa-triangle-exclamation"></i> SOS & Emergency</a>
+                </li>
+                <li class="nav-item">
+                    <a href="LOGIN.HTML"><i class="fa-solid fa-user"></i> Profile</a>
+                </li>
+            </ul>
+        </div>
+        <div class="sidebar-footer-card">
+            <i class="fa-solid fa-sun"></i>
+            Protect yourself and your loved ones from extreme heat.
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <section class="header-section">
+            <div class="greeting">
+                <p class="text-muted mb-1 fw-semibold"></p>
+                <h1>Welcome, <span id = "userName">User</span>👋</h3>
+                <p>Stay hydrated and stay safe!</p>
+            </div>
+            <div class="location-badge">
+                <i class="fa-solid fa-location-dot me-2"></i> <span id="location-span">Lucknow, India</span>
+            </div>
+        </section>
+
+        <section class="warning-banner">
+            <div class="warning-text">
+                <div class="warning-icon">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <div>
+                    <h5>Heatwave Warning Issued</h5>
+                    <p>Avoid direct sun exposure between 12 PM - 4 PM.</p>
+                </div>
+            </div>
+<a href="details.html" class="btn-view-details">View Details</a>        </section>
+
+        <section class="dashboard-grid">
+            <div class="dash-card">
+                <div class="card-title-sm">Current Temperature</div>
+                <div class="temp-val">
+                    <span id="temp-val">42</span>°C
+                </div>
+                <div class="temp-subtext">
+                    <i class="fa-solid fa-temperature-quarter me-1"></i> Feels like <span id="feels-like">45</span>°C
+                </div>
+            </div>
+
+            <div class="dash-card">
+                <div class="card-title-sm">Heat Risk Status</div>
+                <div class="risk-status-container">
+                    <div>
+                        <div class="risk-badge">HIGH RISK</div>
+                        <p class="risk-desc">Take precautions and avoid outdoor activities.</p>
+                    </div>
+                    <div class="risk-meter"></div>
+                </div>
+            </div>
+
+            <div class="dash-card">
+                <div class="card-title-sm">Humidity</div>
+                <div class="hum-val"><span id="humidity-val">28</span>%</div>
+                <p class="hum-subtext"><i class="fa-solid fa-wind me-1"></i> Wind: <span id="wind-val">12</span> km/h</p>
+            </div>
+        </section>
+
+        <section class="quick-actions-card">
+            <div class="quick-actions-title">Quick Actions</div>
+            <div class="action-grid">
+                <a href="#" class="action-btn">
+                    <div class="action-icon"><i class="fa-solid fa-calculator"></i></div>
+                    <div class="action-name">Risk Assessment</div>
+                    <div class="action-desc">Calculate Your Risk</div>
+                </a>
+                <a href="#" class="action-btn">
+                    <div class="action-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+                    <div class="action-name">Heat Map</div>
+                    <div class="action-desc">View Heat Zones</div>
+                </a>
+                <a href="#" class="action-btn">
+                    <div class="action-icon"><i class="fa-solid fa-diamond-turn-right"></i></div>
+                    <div class="action-name">Safe Route</div>
+                    <div class="action-desc">Plan Safe Travel</div>
+                </a>
+                <a href="#" class="action-btn">
+                    <div class="action-icon"><i class="fa-solid fa-circle-exclamation"></i></div>
+                    <div class="action-name">SOS</div>
+                    <div class="action-desc">Emergency Help</div>
+                </a>
+            </div>
+        </section>
+
+        <section class="bottom-grid">
+            <div class="bottom-card">
+                <div class="bottom-card-title">Hydration Reminder</div>
+                <div>
+                    <div class="hyd-text">
+                        <i class="fa-solid fa-glass-water"></i>
+                        You should drink 2.1 L more water today.
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar" role="progressbar" style="width: 34%;" aria-valuenow="34" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <p class="progress-subtext">1.1 L / 3.2 L</p>
+                </div>
+            </div>
+
+            <div class="bottom-card">
+                <div class="bottom-card-title">News Preview</div>
+                <div class="news-wrapper">
+                    <div class="news-content">
+                        <div class="news-title">Heatwave Expected in North India</div>
+                        <div class="news-desc">IMD predicts severe heatwave conditions in next 3-4 days.</div>
+                        <a href="NewsAlerts.html" class="news-link">View All News &rarr;</a>
+                    </div>
+<img src="https://img.freepik.com/free-vector/high-temperature-warning-sign_23-2148530188.jpg" style="width: 100px; height: 100px; object-fit: cover; border-radius: 8px;">                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Fetch Open-Meteo free API data to make dashboard completely functional
+        async function updateLocation() {
+    try {
+        // This free, public API detects city/region from the user's IP
+        const response = await fetch('https://ipapi.co/json/');
+        const data = await response.json();
+
+        // Update your span with the detected City and Region (State)
+        if (data.city && data.region) {
+            document.getElementById('location-span').textContent = `${data.city}, ${data.region}`;
+        }
+    } catch (error) {
+        console.error("Could not detect location:", error);
+        document.getElementById('location-span').textContent = "Location Error";
+    }
+}
+
+// Call this when the page loads
+updateLocation();</script>
+</body>
+</html>

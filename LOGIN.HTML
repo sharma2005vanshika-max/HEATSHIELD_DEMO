@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HeatShield Login</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#E3FDFD,#CBF1F5,#FFE6FA);
+  font-family:Arial;
+}
+
+.card{
+  width:380px;
+  padding:30px;
+  border-radius:20px;
+  background:white;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.error{
+  color:red;
+  font-size:13px;
+  display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h2 class="text-center">🔥 ThermoGuard Login</h2>
+
+<label class="mt-2">Full Name</label>
+<input id="name" class="form-control">
+<div id="nameErr" class="error">Enter valid name (min 2 letters)</div>
+
+<label class="mt-2">Email</label>
+<input id="email" class="form-control">
+<div id="emailErr" class="error">Enter valid email (example@gmail.com)</div>
+
+<label class="mt-2">Password</label>
+<input type="password" id="password" class="form-control">
+<div id="passErr" class="error">Password must be 6+ chars with letters & numbers</div>
+
+<button class="btn btn-danger w-100 mt-3" onclick="login()">Login</button>
+
+<button class="btn btn-outline-danger w-100 mt-2" onclick="guestLogin()">Continue as Guest</button>
+
+</div>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import { getFirestore,
+         collection,
+         addDoc
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDhaRmBJY1tt1qxGLPta3WdEvnqiADQAcI",
+  authDomain: "heatshield-f340e.firebaseapp.com",
+  projectId: "heatshield-f340e",
+  storageBucket: "heatshield-f340e.firebasestorage.app",
+  messagingSenderId: "963818016378",
+  appId: "1:963818016378:web:65ef12a9b659b482ffb5c3",
+  measurementId: "G-T94X2LCXXF"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+/* =========================
+   VALIDATION FUNCTIONS
+========================= */
+
+function isValidEmail(email){
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+function isStrongPassword(pass){
+  return /^(?=.*[A-Za-z])(?=.*\d).{6,}$/.test(pass);
+}
+
+/* =========================
+   LOGIN FUNCTION
+========================= */
+
+window.login = async function(){
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value.trim();
+
+  document.querySelectorAll(".error").forEach(
+    e => e.style.display = "none"
+  );
+
+  let valid = true;
+
+  if(name.length < 2){
+    document.getElementById("nameErr").style.display = "block";
+    valid = false;
+  }
+
+  if(!isValidEmail(email)){
+    document.getElementById("emailErr").style.display = "block";
+    valid = false;
+  }
+
+  if(!isStrongPassword(password)){
+    document.getElementById("passErr").style.display = "block";
+    valid = false;
+  }
+
+  if(!valid) return;
+
+  try{
+
+    await addDoc(
+      collection(db,"users"),
+      {
+        name:name,
+        email:email,
+        password:password,
+        loginTime:new Date().toLocaleString()
+      }
+    );
+
+    localStorage.setItem(
+      "currentUser",
+      name
+    );
+
+    alert("Login Successful ✔");
+
+    window.location.href =
+      "Dashboard.html";
+
+  }
+  catch(error){
+
+    console.error(error);
+
+    alert(
+      "Unable to save data to Firebase"
+    );
+
+  }
+
+}
+
+/* =========================
+   GUEST LOGIN
+========================= */
+
+window.guestLogin = function(){
+
+  localStorage.setItem(
+    "currentUser",
+    "Guest User"
+  );
+
+  window.location.href =
+    "Dashboard.html";
+
+}
+
+</script></body>
+</html>

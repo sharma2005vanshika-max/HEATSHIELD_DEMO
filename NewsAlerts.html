@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ThermoGuard Dashboard</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', sans-serif; display: flex; background: #fdfaf8; min-height: 100vh; }
+        
+        /* Sidebar */
+        .sidebar { width: 280px; background: #0c1e34; color: white; padding: 25px; flex-shrink: 0; }
+        .nav-item { padding: 15px; margin-bottom: 10px; border-radius: 8px; cursor: pointer; transition: 0.3s; color: white; text-decoration: none; display: block; }
+        .nav-item:hover, .nav-item.active { background: #ff7f50; }
+        
+        /* Main Content */
+        .main-content { flex-grow: 1; padding: 30px; display: flex; flex-direction: column; gap: 25px; }
+        .card { background: white; padding: 25px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .news-item { display: flex; gap: 20px; align-items: center; padding: 15px 0; border-bottom: 1px solid #eee; }
+        .news-item img { width: 150px; height: 100px; object-fit: cover; border-radius: 8px; background: #eee; }
+        .btn { background: #ff7f50; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; text-decoration: none; display: inline-block; }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2 style="margin-bottom: 30px;">ThermoGuard</h2>
+        <a href="index.html" class="nav-item" onclick="setActive(this)">🏠 Home</a>
+        <a href="self_assessment.html" class="nav-item" onclick="setActive(this)">🛡️ Risk Assessment</a>
+        <a href="map.html" class="nav-item" onclick="setActive(this)">📍 Heat Map</a>
+        <a href="route.html" class="nav-item" onclick="setActive(this)">🔗 Safe Route</a>
+        <a href="NewsAlerts.html" class="nav-item active" onclick="setActive(this)">📰 News & Alerts</a>
+        <a href="sos.html" class="nav-item" onclick="setActive(this)">⚠️ SOS & Emergency</a>
+        <a href="LOGIN.HTML" class="nav-item" onclick="setActive(this)">👤 Profile</a>
+    </aside>
+
+    <main class="main-content">
+        <h1>News & Alerts</h1>
+        <section class="card" id="featured"><h2>Loading featured news...</h2></section>
+        <section class="card">
+            <h3>Latest Headlines</h3>
+            <div id="news-list"></div>
+        </section>
+    </main>
+
+    <script>
+        // Function to handle tab switching
+        function setActive(element) {
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        const apiKey = 'ff06dcec9fb24692861e588c8e63502d';
+        async function fetchNews() {
+            const url = `https://newsapi.org/v2/everything?q=heatwave&apiKey=${apiKey}`;
+            try {
+                const res = await fetch(url);
+                const data = await res.json();
+                const top = data.articles[0];
+                document.getElementById('featured').innerHTML = `<h2>${top.title}</h2><p style="margin:10px 0;">${top.description}</p><a href="${top.url}" class="btn" target="_blank">Read Full News</a>`;
+                
+                const list = document.getElementById('news-list');
+                data.articles.slice(1, 6).forEach(art => {
+                    list.innerHTML += `<div class="news-item"><img src="${art.urlToImage || ''}" alt="News"><div><h4>${art.title}</h4><a href="${art.url}" class="btn" target="_blank" style="margin-top:10px;">Read More</a></div></div>`;
+                });
+            } catch (e) { console.error(e); }
+        }
+        fetchNews();
+    </script>
+</body>
+</html>
